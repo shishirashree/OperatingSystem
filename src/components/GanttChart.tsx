@@ -10,7 +10,7 @@ export default function GanttChart({ title, result, maxTime, currentTime }: Prop
     <div>
       <h3 className="mb-2 font-semibold">{title}</h3>
       <div className="overflow-x-auto pb-2">
-        <div className="relative" style={{ minWidth: maxTime * 44 }}>
+        <div className="relative" style={{ minWidth: maxTime * 18 }}>
           <div className="flex" style={{ height: 56 }}>
             {gantt.map((s, i) => {
               const idle = s.id === "IDLE";
@@ -59,7 +59,7 @@ export default function GanttChart({ title, result, maxTime, currentTime }: Prop
           </div>
           <div
             className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-indigo-500 transition-[left] duration-300 ease-linear"
-            style={{ left: `${(currentTime / maxTime) * 100}%` }}
+            style={{ left: `calc(${(currentTime / maxTime) * 100}% - 2px)` }}
           />
         </div>
       </div>
